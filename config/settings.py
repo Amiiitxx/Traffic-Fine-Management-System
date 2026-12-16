@@ -1,12 +1,18 @@
 
 import os
 from pathlib import Path
+import dj_database_url
+from dotenv import load_dotenv
+
 
 # ==========================================
 # BASE DIRECTORY
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load environment variables from .env (local development)
+load_dotenv(BASE_DIR / ".env")
 
 
 # ==========================================
@@ -96,12 +102,24 @@ WSGI_APPLICATION = "config.wsgi.application"
 # DATABASE CONFIGURATION
 # ==========================================
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+DATABASE_URL = os.environ.get("DATABASE_URL")
+
+if DATABASE_URL:
+    DATABASES = {
+        "default": dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=True,
+        )
     }
-}
+
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # ==========================================
@@ -161,9 +179,11 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # VERCEL / PRODUCTION SETTINGS
 # ==========================================
 
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_PROXY_SSL_HEADER = (
+    "HTTP_X_FORWARDED_PROTO",
+    "https"
+)
 
 CSRF_TRUSTED_ORIGINS = [
     "https://*.vercel.app",
 ]
-
