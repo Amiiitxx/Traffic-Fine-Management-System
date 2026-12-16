@@ -1,0 +1,1475 @@
+
+/* ==========================================================
+   TRAFFIC FINE MANAGEMENT SYSTEM
+   PREMIUM UI DESIGN V2.0
+   CYAN + PURPLE DESIGN SYSTEM
+========================================================== */
+
+
+/* ==========================================================
+   01. DESIGN TOKENS
+========================================================== */
+
+:root {
+
+    --primary: #4824B8;
+    --primary-dark: #35158F;
+    --primary-light: #7048DB;
+
+    --cyan: #7FD8EC;
+    --cyan-dark: #48BBD7;
+    --cyan-light: #E8FAFF;
+
+    --background: #F5F6FC;
+    --surface: #FFFFFF;
+    --surface-soft: #F9F8FF;
+
+    --text: #20213A;
+    --muted: #85859A;
+
+    --border: #E9E7F2;
+
+    --success: #15966A;
+    --success-bg: #E0F8EF;
+
+    --warning: #D98B20;
+    --warning-bg: #FFF3DF;
+
+    --danger: #DC4165;
+    --danger-bg: #FDE8EE;
+
+    --shadow-sm:
+        0 3px 12px rgba(42, 29, 91, 0.05);
+
+    --shadow-md:
+        0 8px 25px rgba(42, 29, 91, 0.08);
+
+    --shadow-lg:
+        0 16px 45px rgba(42, 29, 91, 0.12);
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+
+    --transition:
+        all 0.3s cubic-bezier(.2,.8,.2,1);
+
+}
+
+
+/* ==========================================================
+   02. GLOBAL RESET
+========================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 5% 5%,
+            rgba(127,216,236,.18),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 95% 10%,
+            rgba(112,72,219,.10),
+            transparent 28%
+        ),
+        var(--background);
+
+    font-family:
+        'Inter',
+        'Segoe UI',
+        Arial,
+        sans-serif;
+
+    color: var(--text);
+
+    overflow-x: hidden;
+
+    animation: pageReveal .7s ease both;
+
+}
+
+
+/* TEXT SELECTION */
+
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F0EDFA;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        var(--primary),
+        var(--cyan-dark)
+    );
+
+    border-radius: 20px;
+}
+
+
+/* ==========================================================
+   03. ANIMATIONS
+========================================================== */
+
+@keyframes pageReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes cardReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+
+}
+
+
+@keyframes glowPulse {
+
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(127,216,236,0);
+    }
+
+    50% {
+        box-shadow: 0 0 18px rgba(127,216,236,.35);
+    }
+
+}
+
+
+@keyframes shimmer {
+
+    from {
+        background-position: -200% 0;
+    }
+
+    to {
+        background-position: 200% 0;
+    }
+
+}
+
+
+/* ==========================================================
+   04. PREMIUM NAVBAR
+========================================================== */
+
+.navbar {
+
+    background: linear-gradient(
+        110deg,
+        #35158F 0%,
+        #4824B8 50%,
+        #6038D0 100%
+    ) !important;
+
+    min-height: 82px;
+
+    padding: 12px 0;
+
+    position: relative;
+
+    z-index: 100;
+
+    box-shadow:
+        0 8px 28px rgba(53,21,143,.23),
+        inset 0 -1px rgba(255,255,255,.12);
+
+}
+
+
+/* NAVBAR BOTTOM ACCENT */
+
+.navbar::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cyan),
+        transparent
+    );
+
+}
+
+
+/* BRAND */
+
+.navbar-brand {
+
+    color: white !important;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    letter-spacing: -.4px;
+
+    transition: var(--transition);
+
+}
+
+.navbar-brand:hover {
+    color: var(--cyan) !important;
+}
+
+
+/* ==========================================================
+   05. 3D LOGO BOX
+========================================================== */
+
+.logo-box {
+
+    width: 54px;
+    height: 54px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px;
+
+    margin-right: 13px;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #EEF0FF
+    );
+
+    border: 1px solid rgba(255,255,255,.9);
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 0 #D2C9EB,
+        0 9px 18px rgba(15,5,65,.28),
+        inset 0 2px 5px white;
+
+    transition: var(--transition);
+
+    animation: floating 4s ease-in-out infinite;
+
+}
+
+
+.navbar-logo {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 9px;
+
+}
+
+
+.logo-box:hover {
+
+    transform: translateY(-5px) rotate(-5deg);
+
+    box-shadow:
+        0 8px 0 #D2C9EB,
+        0 15px 25px rgba(15,5,65,.32);
+
+}
+
+
+.logo-box:active {
+
+    transform: translateY(2px);
+
+    box-shadow:
+        0 2px 0 #D2C9EB,
+        0 4px 8px rgba(15,5,65,.2);
+
+}
+
+
+.brand-title {
+
+    color: white;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    letter-spacing: -.4px;
+
+}
+
+
+/* ==========================================================
+   06. NAVIGATION LINKS
+========================================================== */
+
+.navbar-nav {
+    gap: 8px;
+}
+
+.navbar .nav-link {
+
+    color: rgba(255,255,255,.9) !important;
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+    padding: 11px 17px !important;
+
+    border-radius: 10px;
+
+    transition: var(--transition);
+
+}
+
+
+.navbar .nav-link:hover {
+
+    color: var(--cyan) !important;
+
+    background: rgba(255,255,255,.13);
+
+    transform: translateY(-2px);
+
+}
+
+
+.navbar-toggler {
+
+    border: 1px solid rgba(255,255,255,.35);
+
+    border-radius: 10px;
+
+    padding: 9px;
+
+    box-shadow: none !important;
+
+}
+
+
+/* ==========================================================
+   07. MAIN CONTENT
+========================================================== */
+
+main.container {
+
+    min-height: calc(100vh - 190px);
+
+    padding-top: 15px;
+    padding-bottom: 35px;
+
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+
+    color: var(--primary);
+
+    font-weight: 750;
+
+    letter-spacing: -.4px;
+
+}
+
+
+h2 {
+
+    font-size: 30px;
+
+    margin-bottom: 12px;
+
+}
+
+
+p {
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   08. DASHBOARD CARDS
+========================================================== */
+
+.card,
+.dashboard-card {
+
+    background: var(--surface);
+
+    border: 1px solid rgba(127,216,236,.35);
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    position: relative;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+
+    animation: cardReveal .65s ease both;
+
+}
+
+
+/* CARD TOP LINE */
+
+.dashboard-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--cyan)
+    );
+
+}
+
+
+.dashboard-card:hover {
+
+    transform: translateY(-9px);
+
+    border-color: rgba(127,216,236,.8);
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+
+.dashboard-card .card-body {
+
+    padding: 26px;
+
+}
+
+
+.dashboard-card h6 {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: .8px;
+
+}
+
+
+.dashboard-card h3 {
+
+    color: var(--primary);
+
+    font-size: 34px;
+
+    font-weight: 850;
+
+    margin: 12px 0 5px;
+
+}
+
+
+.dashboard-card small {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================================
+   09. CARD ICONS
+========================================================== */
+
+.card-icon {
+
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    transition: var(--transition);
+
+}
+
+
+.dashboard-card:hover .card-icon {
+
+    transform: rotate(-8deg) scale(1.12);
+
+}
+
+
+.cyan-icon {
+
+    background: #E1F9FF;
+    color: #239BB9;
+
+}
+
+
+.green-icon {
+
+    background: var(--success-bg);
+    color: var(--success);
+
+}
+
+
+.orange-icon {
+
+    background: var(--warning-bg);
+    color: var(--warning);
+
+}
+
+
+.purple-icon {
+
+    background: #EEE8FF;
+    color: var(--primary);
+
+}
+
+
+/* ==========================================================
+   10. PREMIUM BUTTONS
+========================================================== */
+
+.btn {
+
+    position: relative;
+
+    border: none;
+
+    border-radius: 11px;
+
+    padding: 11px 19px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: .2px;
+
+    overflow: hidden;
+
+    transition: var(--transition);
+
+}
+
+
+/* PRIMARY BUTTON */
+
+.btn-primary {
+
+    background: linear-gradient(
+        115deg,
+        var(--primary),
+        #7048DB
+    );
+
+    color: white;
+
+    box-shadow:
+        0 5px 13px rgba(72,36,184,.23);
+
+}
+
+
+.btn-primary:hover {
+
+    background: linear-gradient(
+        115deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 9px 22px rgba(72,36,184,.32);
+
+}
+
+
+.btn-primary:active {
+
+    transform: translateY(1px);
+
+}
+
+
+/* WARNING BUTTON */
+
+.btn-warning {
+
+    background: linear-gradient(
+        120deg,
+        #7FD8EC,
+        #B4F0FA
+    );
+
+    color: #18354A;
+
+}
+
+
+.btn-warning:hover {
+
+    background: var(--cyan-dark);
+
+    color: #18354A;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* DANGER BUTTON */
+
+.btn-danger {
+
+    background: linear-gradient(
+        120deg,
+        #E94E75,
+        #F27891
+    );
+
+    color: white;
+
+}
+
+
+.btn-danger:hover {
+
+    background: #CE3159;
+
+    color: white;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* SECONDARY BUTTON */
+
+.btn-secondary {
+
+    background: #77778B;
+
+    color: white;
+
+}
+
+
+.btn-secondary:hover {
+
+    background: #5E5E76;
+
+    color: white;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==========================================================
+   11. SEARCH SECTION
+========================================================== */
+
+.search-section {
+
+    margin-top: 42px;
+
+}
+
+
+.search-section h4 {
+
+    color: var(--primary);
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+}
+
+
+.search-form {
+
+    padding: 17px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+
+}
+
+
+.search-form:focus-within {
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 0 4px rgba(127,216,236,.14),
+        var(--shadow-md);
+
+}
+
+
+.search-input {
+
+    min-height: 48px;
+
+    border-radius: 10px 0 0 10px !important;
+
+    border: 1px solid var(--border);
+
+    padding: 12px 16px;
+
+}
+
+
+.search-btn {
+
+    padding-left: 26px;
+    padding-right: 26px;
+
+}
+
+
+/* ==========================================================
+   12. INPUTS AND FORMS
+========================================================== */
+
+.form-control,
+.form-select {
+
+    min-height: 46px;
+
+    padding: 11px 14px;
+
+    background: #FCFCFF;
+
+    color: var(--text);
+
+    border: 1px solid #E1DFEB;
+
+    border-radius: 11px;
+
+    font-size: 14px;
+
+    transition: var(--transition);
+
+}
+
+
+.form-control:hover,
+.form-select:hover {
+
+    border-color: #C5B7ED;
+
+}
+
+
+.form-control:focus,
+.form-select:focus {
+
+    background: white;
+
+    border-color: var(--cyan-dark);
+
+    box-shadow:
+        0 0 0 4px rgba(127,216,236,.2);
+
+    outline: none;
+
+}
+
+
+.form-box {
+
+    max-width: 680px;
+
+    padding: 32px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+
+    animation: cardReveal .6s ease both;
+
+}
+
+
+.form-box label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--primary);
+
+    font-size: 13px;
+
+    font-weight: 750;
+
+}
+
+
+/* ==========================================================
+   13. PREMIUM TABLE
+========================================================== */
+
+.table-container {
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-md);
+
+}
+
+
+.table-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 23px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+.table-header h5 {
+
+    margin: 0;
+
+    color: var(--primary);
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+}
+
+
+.table-header span {
+
+    background: var(--cyan-light);
+
+    color: var(--primary);
+
+    border: 1px solid rgba(127,216,236,.5);
+
+    padding: 7px 14px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+}
+
+
+.custom-table {
+
+    min-width: 850px;
+
+    margin: 0;
+
+    vertical-align: middle;
+
+}
+
+
+.custom-table thead th {
+
+    background: linear-gradient(
+        110deg,
+        var(--primary-dark),
+        var(--primary)
+    ) !important;
+
+    color: white !important;
+
+    padding: 19px 16px;
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    letter-spacing: .7px;
+
+    white-space: nowrap;
+
+    border: none;
+
+}
+
+
+.custom-table tbody td {
+
+    padding: 18px 16px;
+
+    font-size: 13px;
+
+    color: var(--text);
+
+    border-color: #F0EEF6;
+
+}
+
+
+.custom-table tbody tr {
+
+    transition: var(--transition);
+
+}
+
+
+.custom-table tbody tr:hover {
+
+    background: #F0FBFE;
+
+}
+
+
+.custom-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+.record-id {
+
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    background: #EEE9FF;
+
+    color: var(--primary);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+
+.vehicle-number {
+
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    background: #E6FAFF;
+
+    color: #285E71;
+
+    border: 1px solid #C7F1FA;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+
+.fine-amount {
+
+    color: var(--primary);
+
+    font-weight: 800;
+
+}
+
+
+/* ==========================================================
+   14. PAYMENT STATUS
+========================================================== */
+
+.status-paid,
+.status-pending {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 8px 13px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+
+.status-paid {
+
+    color: var(--success);
+
+    background: var(--success-bg);
+
+    border: 1px solid #BDEED9;
+
+}
+
+
+.status-pending {
+
+    color: var(--warning);
+
+    background: var(--warning-bg);
+
+    border: 1px solid #F7E0B8;
+
+}
+
+
+/* ==========================================================
+   15. ACTION BUTTONS
+========================================================== */
+
+.action-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+}
+
+
+.btn-edit {
+
+    background: #DFF8FF;
+
+    color: #246D85;
+
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+}
+
+
+.btn-edit:hover {
+
+    background: var(--cyan);
+
+    color: #18354A;
+
+    transform: translateY(-2px);
+
+}
+
+
+.btn-delete {
+
+    background: var(--danger-bg);
+
+    color: var(--danger);
+
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+}
+
+
+.btn-delete:hover {
+
+    background: var(--danger);
+
+    color: white;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==========================================================
+   16. EMPTY STATE
+========================================================== */
+
+.empty-state {
+
+    padding: 65px 20px;
+
+    text-align: center;
+
+}
+
+
+.empty-icon {
+
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #E5FAFF,
+        #EEE7FF
+    );
+
+    font-size: 32px;
+
+}
+
+
+.empty-state h5 {
+
+    color: var(--primary);
+
+    font-weight: 800;
+
+}
+
+
+.empty-state p {
+
+    max-width: 380px;
+
+    margin: 10px auto 20px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+/* ==========================================================
+   17. FOOTER
+========================================================== */
+
+.dashboard-footer {
+
+    padding: 22px 15px;
+
+    margin-top: 30px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+.dashboard-footer p {
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    font-weight: 550;
+
+}
+
+
+.dashboard-footer span {
+
+    color: var(--cyan-dark);
+
+    margin: 0 5px;
+
+}
+
+
+/* ==========================================================
+   18. LINKS
+========================================================== */
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==========================================================
+   19. RESPONSIVE DESIGN
+========================================================== */
+
+@media (max-width: 991px) {
+
+    .navbar-collapse {
+
+        padding-top: 15px;
+
+    }
+
+    .navbar-nav {
+
+        gap: 4px;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .dashboard-card .card-body {
+        padding: 20px;
+    }
+
+    .dashboard-card h3 {
+        font-size: 29px;
+    }
+
+    .form-box {
+        padding: 22px;
+    }
+
+    .table-header {
+        padding: 17px;
+    }
+
+    .table-responsive {
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    .search-form {
+        padding: 12px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .navbar {
+        min-height: 70px;
+    }
+
+    .logo-box {
+        width: 44px;
+        height: 44px;
+    }
+
+    .brand-title {
+        font-size: 17px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-card {
+        border-radius: 16px;
+    }
+
+    .card-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .form-box {
+        padding: 18px;
+    }
+
+    .search-form .input-group {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .search-input {
+        width: 100% !important;
+        border-radius: 10px !important;
+    }
+
+    .search-btn {
+        border-radius: 9px !important;
+    }
+
+    .dashboard-footer {
+        padding: 18px 8px;
+    }
+
+}
+
+
+/* ==========================================================
+   20. ACCESSIBILITY
+========================================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+
+    outline: 3px solid rgba(127,216,236,.8);
+
+    outline-offset: 3px;
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+/* ==========================================================
+   END OF PREMIUM DESIGN
+========================================================== */

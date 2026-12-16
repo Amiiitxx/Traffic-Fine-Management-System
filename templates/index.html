@@ -1,0 +1,446 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- =================================
+     DASHBOARD HEADER
+================================== -->
+
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+    <div>
+        <h2 class="mb-1">Traffic Fine Dashboard</h2>
+
+        <p class="text-muted mb-0">
+            Manage and monitor traffic fine records
+        </p>
+    </div>
+
+    <a href="{% url 'add_fine' %}"
+       class="btn btn-primary mt-3 mt-md-0">
+
+        + Add New Fine
+
+    </a>
+
+</div>
+
+
+<!-- =================================
+     DASHBOARD STATISTICS
+================================== -->
+
+<div class="row g-4 mt-2">
+
+    <!-- TOTAL FINES -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card dashboard-card total-card">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h6>Total Fines</h6>
+
+                        <h3>{{ total_fines }}</h3>
+
+                        <small>All fine records</small>
+
+                    </div>
+
+                    <div class="card-icon cyan-icon">
+                        <span>🚗</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAID FINES -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card dashboard-card paid-card">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h6>Paid Fines</h6>
+
+                        <h3>{{ paid_fines }}</h3>
+
+                        <small>Successfully paid</small>
+
+                    </div>
+
+                    <div class="card-icon green-icon">
+                        <span>✓</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PENDING FINES -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card dashboard-card pending-card">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h6>Pending Fines</h6>
+
+                        <h3>{{ pending_fines }}</h3>
+
+                        <small>Payment pending</small>
+
+                    </div>
+
+                    <div class="card-icon orange-icon">
+                        <span>◷</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOTAL AMOUNT -->
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="card dashboard-card amount-card">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h6>Total Amount</h6>
+
+                        <h3>₹{{ total_amount }}</h3>
+
+                        <small>Total fine value</small>
+
+                    </div>
+
+                    <div class="card-icon purple-icon">
+                        <span>₹</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     SEARCH SECTION
+================================== -->
+
+<div class="search-section mt-5">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+
+        <div>
+
+            <h4>Fine Records</h4>
+
+            <p class="text-muted mb-0">
+                Search and manage vehicle fine details
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form method="GET" class="search-form">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                class="form-control search-input"
+                placeholder="Search by vehicle number..."
+                aria-label="Search vehicle number"
+            >
+
+            <button type="submit"
+                    class="btn btn-primary search-btn">
+
+                Search
+
+            </button>
+
+            {% if search %}
+
+                <a href="{% url 'index' %}"
+                   class="btn btn-outline-secondary">
+
+                    Clear
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- =================================
+     TRAFFIC FINE TABLE
+================================== -->
+
+<div class="table-container mt-4">
+
+    <!-- TABLE HEADER -->
+
+    <div class="table-header">
+
+        <h5>Traffic Fine Details</h5>
+
+        <span>{{ fines|length }} Records</span>
+
+    </div>
+
+
+    <!-- TABLE CONTENT -->
+
+    <div class="table-responsive">
+
+        <table class="table custom-table align-middle mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>OWNER NAME</th>
+
+                    <th>VEHICLE NUMBER</th>
+
+                    <th>VIOLATION</th>
+
+                    <th>FINE AMOUNT</th>
+
+                    <th>PAYMENT STATUS</th>
+
+                    <th>ACTIONS</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for fine in fines %}
+
+                <tr>
+
+                    <!-- ID -->
+
+                    <td>
+
+                        <span class="record-id">
+                            #{{ fine.id }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- OWNER NAME -->
+
+                    <td>
+
+                        <strong>
+                            {{ fine.owner_name }}
+                        </strong>
+
+                    </td>
+
+
+                    <!-- VEHICLE NUMBER -->
+
+                    <td>
+
+                        <span class="vehicle-number">
+                            {{ fine.vehicle_number }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- VIOLATION -->
+
+                    <td>
+                        {{ fine.violation }}
+                    </td>
+
+
+                    <!-- FINE AMOUNT -->
+
+                    <td>
+
+                        <strong class="fine-amount">
+                            ₹{{ fine.fine_amount }}
+                        </strong>
+
+                    </td>
+
+
+                    <!-- PAYMENT STATUS -->
+
+                    <td>
+
+                        {% if fine.status == 'Paid' %}
+
+                            <span class="status-paid">
+                                ● Paid
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-pending">
+                                ● Pending
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <!-- EDIT -->
+
+                            <a
+                                href="{% url 'edit_fine' fine.id %}"
+                                class="btn btn-edit"
+                            >
+
+                                Edit
+
+                            </a>
+
+
+                            <!-- DELETE -->
+
+                            <form
+                                method="POST"
+                                action="{% url 'delete_fine' fine.id %}"
+                                onsubmit="return confirm('Are you sure you want to delete this fine record?');"
+                            >
+
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-delete"
+                                >
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- EMPTY RECORDS -->
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+                                🔍
+                            </div>
+
+                            <h5>No Fine Records Found</h5>
+
+                            <p>
+                                No traffic fine records are available.
+                                Add a new fine to get started.
+                            </p>
+
+                            <a
+                                href="{% url 'add_fine' %}"
+                                class="btn btn-primary"
+                            >
+
+                                + Add New Fine
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
